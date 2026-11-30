@@ -1,11 +1,12 @@
 ---
 name: design-document
 description: >
-  Explore solution space for complex changes. Produce design documents comparing
-  approaches with evidence, trade-offs, and recommendations. Invoke when asked to
-  design a system, explore approaches, write a design doc, compare solutions, or
-  when a problem has no obvious single approach. Also triggers on "RFC",
-  "technical design", "how should we build", "explore options for".
+  Explores the solution space for a complex change and produces a design
+  document comparing approaches with evidence, trade-offs, and a
+  recommendation. Use when asked to design a system, explore approaches, write
+  a design doc or RFC, compare solutions, or when a problem has no obvious single
+  approach. Distinct from spec-driven-development, which plans a
+  change whose approach is already known.
 ---
 
 # Design Document
@@ -86,14 +87,12 @@ in the linked reference -- load it when working that step.
   faster, more complex one unless performance is a stated requirement; override only with explicit justification.
 - Observability, performance, and reliability (failure & recovery) are first-class core outputs,
   detailed for the chosen design.
-- Decision-shaping posture (cost, performance, security/privacy) stays in the comparison (see Scope);
-  the detailed reviews are optional extended scope. Bolt-on security and privacy leak, so offer them up front.
+- Decision-shaping posture (cost, performance, security/privacy) stays in the comparison (see Scope).
 - Open questions first-class (unknowns acknowledged, not hidden)
 - Declarative voice. State decisions, not deliberation history (history lives in version control).
 - Spell terms out; introduce no new acronyms. An appendix glossary doesn't license shorthand --
   use the full word in prose. The only acronyms allowed are those established in the source material,
   and even those are written in full on first use.
-- ONE author. Conflicting input -> document both, author recommends.
 
 ## Output
 
@@ -112,8 +111,8 @@ Review: before finalizing, delegate a review of the draft -- assign one reviewer
 reference link is present and resolves (inline citations and appendix); others run the Quality
 checklist. Address findings.
 
-Post-design: invoke `architecture-decision-record` for the decision,
-`spec-driven-development` for implementation planning.
+Post-design: invoke `decision-record` for the decision, `spec-driven-development` for
+implementation planning.
 
 ## Quality
 
@@ -163,12 +162,9 @@ Post-design: invoke `architecture-decision-record` for the decision,
 - Scope creep. Each approach solves SAME problem.
   Different problems solved -> problem scope undefined.
 - Missing constraints. Ask: what CAN'T we do?
-  Unspoken constraints surface late and invalidate approaches.
-- Unquantified trade-offs. "Faster" without numbers can't be evaluated. Quantify or label unknown.
-- Build-cost myopia. Approaches compared only on implementation effort.
-  Score the whole lifecycle -- the option cheapest to build is often costliest to operate and maintain.
 - Silent omission of extended reviews. Don't quietly skip cost/rollout/security/privacy -- offer them up
-  front so the user decides consciously. An unasked-about blocker is still a blocker.
+  front so the user decides consciously. Bolt-on security and privacy leak, and an unasked-about
+  blocker is still a blocker.
 - Design by committee. Conflicting input -> document both, author recommends.
 
 [design-template]: assets/design-template.md

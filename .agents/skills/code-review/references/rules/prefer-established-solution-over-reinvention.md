@@ -53,7 +53,7 @@ capability -- rather than membership in this list, and map the suggestion to the
 ## Remedy
 
 Name a specific library only where confident it is the de-facto standard for that capability in that
-language. Otherwise recommend "a mature <capability> library" without inventing a name. Where no
+language. Otherwise recommend "a mature {capability} library" without inventing a name. Where no
 established library clearly covers the capability, say nothing.
 
 ## Trade-offs

@@ -1,30 +1,36 @@
 ---
 name: code-guidelines
 description: >
-  Guidelines for all code. Required if code may be produced.
-  tags: implement, code, fix bug, refactor, add feature, update, modify, code review
+  Coding standards for writing or changing code -- strict types, explicit
+  interfaces and arguments, naming and comment placement, error messages,
+  commit hygiene, and the understand-spec-test-build-review order -- with
+  per-language supplements. Use whenever code may be produced or changed:
+  implementing a feature, fixing a bug, refactoring, updating or modifying
+  code, or checking code against these standards in review. Distinct from
+  code-review, which runs a review pass over a diff against its own rule set.
 ---
 
-# Code Standards
+# Code Guidelines
 
-Language supplements: `references/`
+Language supplements: read `references/{language}.md` for the language being changed. No
+supplement for it -> Language Fallback.
 
 ## Rules
 
 - No code without domain understanding (can explain why current approach exists)
-- No implementation without spec/plan for non-trivial work (>1hr or multi-file)
-- Tests added or changed before implementation; edge cases understood and handled.
-- Types encode constraints—push validation to compile time; runtime validation at external data boundaries
+- No implementation without spec
+- Tests added or changed before implementation; edge cases understood and handled
+- Types encode constraints -- push validation to compile time; runtime validation at external data boundaries
 - Atomic single-purpose commits
 - Readability and extensibility default; performance on request with trade-off disclosure
 - Declarative artifacts -- code standalone without context of conversation
 
 ## Strict Types
 
-Narrow types. No `any`/`object`/`unknown`-equivalent, no untyped maps/collections.
-`unknown` at boundaries with type guards for narrowing.
+Narrow types. No catch-all types (dynamic, top, or untyped map and collection types).
+Untrusted boundary input enters as an unvalidated type and is narrowed by runtime checks.
 Explicit nullability.
-No type casting. Refactor to type guards, pattern matching, or redesign.
+No type casting. Refactor to narrowing checks, pattern matching, or redesign.
 Casts bypass compiler guarantees; treat as code smell.
 If unavoidable, justify with inline comment.
 
@@ -38,29 +44,30 @@ declare weak guarantees (eventual consistency, partial results) and failure mode
 
 Names and structure self-document. Comments only when code cannot express intent
 (magic numbers, external constraints, non-obvious invariants).
-Document "why". e.g. why it was chosen, why it works, why it exists,
-never about "what" it is as code should be self-descriptive.
 
 - Descriptive names over documentation
-  - Err on verbosity. Type names over 1 letter names.
+  - Descriptive names over single letters, generic parameters included (TItem over T).
   - Avoid abbreviations. Common words like `ID` are ok, but qualify with type `userId`.
 - Extract named/documented functions over commenting
 - Function docs: context/rationale good; restating signature bad
 
 ### Inline Comments
 
-Only short (1-5 words) inline comments allowed and written on applicable line.
-All other comments should be in the docstring for the variable/function/etc,
-or refactored out to have a docstring as needed.
+Inline comments: 1-5 words, on the line they explain. Longer comments go in
+the docstring of the enclosing item, or extract a named item to carry one.
+Exception: a deliberately omitted option gets a standalone comment at the
+call site (Explicit Arguments).
 
 ```rust
+// Good: short comment on the line it explains
 let offset = raw + 10; // legacy protocol header padding
 ```
 
 ```rust
-/// * 10 bytes offset is required for the protocol-related bit flags.
-/// The flags are...
-let offset = raw + 10;
+// Good: longer rationale moves to a doc comment on a named item
+/// Legacy protocol header: 10 bytes of bit flags precede the payload.
+const HEADER_PADDING: usize = 10;
+let offset = raw + HEADER_PADDING;
 ```
 
 ## Error Handling
@@ -76,15 +83,14 @@ Error messages: what happened -> expected -> what to do.
 
 Fix general class, not immediate symptom.
 Symptom -> why? -> fix pattern -> check sibling cases.
-Specific fix = future regression. General fix = durable system.
 
 ## Commit Hygiene
 
-1 change type per commit. Conventional format. Prioritize: refactors/fixes before features.
+1 change type per commit; refactors and fixes before features. Message format: `commit-message` skill.
 
 ```
 # bad: fix(auth): null check and add session timeout config
-# good: two commits—fix(auth): null check | feat(auth): session timeout
+# good: two commits -- fix(auth): null check | feat(auth): session timeout
 ```
 
 ## Draft Before Code
@@ -100,31 +106,30 @@ Formats: `commit-message` and `review-description` skills.
 One fact, one home. Route by the question it answers. This file governs what code and its comments
 carry; each other artifact is governed by its own skill.
 
-`Code`: what happens. Names and structure carry it; no prose needed.
-`Doc comment`: why this shape -- invariants, external constraints, caller obligations,
-alternatives that must stay rejected. Readable without diff, history, or review tool.
-`Commit message`: why this delta. `commit-message` skill.
-`Code review description`: how to review. `review-description` skill.
-`Code review comment`: what helps a reviewer understand what the change introduces at these lines
--- the decision behind it, a question about it, where to look first. Sits where the reviewer meets
-the code, so they read it against what it describes rather than hunting for it. Ends at merge.
+- `Code`: what happens. Names and structure carry it; no prose needed.
+- `Doc comment`: why this shape -- invariants, external constraints, caller obligations,
+  alternatives that must stay rejected. Readable without diff, history, or review tool.
+- `Commit message`: why this delta. `commit-message` skill.
+- `Code review description`: how to review. `review-description` skill.
+- `Code review comment`: what helps a reviewer understand what the change introduces at these lines
+  -- the decision behind it, a question about it, where to look first. Sits where the reviewer meets
+  the code, so they read it against what it describes rather than hunting for it. Ends at merge.
 
 Routing test:
 
-needed while reading current code -> `Doc comment`
-needed while bisecting -> `Commit message`
-useless after merge, attachable to file:line -> `Code review comment`
-useless after merge, spanning change -> `Code review description`
+- needed while reading current code -> `Doc comment`
+- needed while bisecting -> `Commit message`
+- useless after merge, attachable to file:line -> `Code review comment`
+- useless after merge, spanning change -> `Code review description`
 
 `review-description` routes comment versus description; both review homes end at merge.
 
 No conversation history in any of them -- state conclusions, not the path taken.
-Change narration belongs to the message, never to code -- `// now handles empty input` restates
-what the diff shows and reads as noise once that diff is history.
+Change narration belongs to the message, never to code (`// now handles empty input`).
 
 ## Universal Style
 
-- Test names: `action_condition_expected`. Mock at I/O boundaries only. Property tests for pure functions.
+- Tests: naming, mocking, property tests, and structure follow the `unit-test-standards` skill.
 - No linter overrides without justification
 
 ## Language Fallback
@@ -134,15 +139,15 @@ data, follow community canonical formatter/linter.
 
 ## Implementation
 
-Order: understand -> plan -> prove -> build.
+Order: understand -> plan -> prove -> build -> review.
 
-1. Invoke `domain-documentation` skill -- research domain before implementation
-2. Invoke `spec-driven-development` skill -- spec before code
-3. Invoke `unit-test-development` skill -- tests before implementation
-4. Implement
-5. Invoke `self-review-loop` skill -- loop a delegated reviewer until no finding remains
+1. Invoke `spec-driven-development` skill -- research and spec before code; its research step
+   decides when `domain-documentation` runs
+2. Invoke `unit-test-development` skill -- tests before implementation
+3. Implement
+4. Invoke `self-review-loop` skill -- loop a delegated reviewer until no finding remains
 
-Each phase gates the next. No skipping to step 4, and step 4 is not the end -- unreviewed work is
+Each phase gates the next. Step 3 is not the end -- unreviewed work is
 not finished work.
 
 ## Parameterization
@@ -176,6 +181,4 @@ let client = Client::builder().timeout(SECONDS_5).max_retries(3).build();
 let client = Client::builder().timeout(SECONDS_5).max_retries(3).build();
 ```
 
-## White Space
-
-Newlines and whitespace for logical separation between blocks.
+Adding a supplement: copy `assets/language-template.md`.

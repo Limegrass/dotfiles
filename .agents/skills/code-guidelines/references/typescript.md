@@ -3,8 +3,8 @@
 ## Types
 
 - `strict: true` baseline in tsconfig
+- No `any`; `unknown` at boundaries, narrowed with type guards rather than `as` casts
 - Interface when declaration merging needed; type otherwise
-- No `any`. `unknown` + type guard at boundaries only
 - Discriminated unions over optional fields when variants have distinct shapes
 - `readonly` default; mutable with justification
 - Branded types: `type UserId = string & { readonly __brand: unique symbol }`
@@ -13,7 +13,6 @@
 
 ## Nullability
 
-- `strictNullChecks: true` (non-negotiable)
 - `T | undefined` for optional presence; `T | null` for explicit absence
 - At JSON boundaries, use `T | null` consistently (JSON has no `undefined`)
 - No `!` non-null assertion except test setup or post-filter where TS can't track narrowing (add comment)
@@ -43,14 +42,12 @@
 - `as const` for literal types
 - `satisfies` for type checking without widening
 - Exhaustive switch via `never` in default
-- Zod/io-ts at boundaries for runtime validation matching static types
+- Runtime schema validation at boundaries matching static types: the project's existing library; none -> Zod
 - Options objects: set every behavioral field; omitted props track library defaults across upgrades
 
 ## Testing
 
-- Names: `it('should [behavior] when [condition]')`
-- Arrange-Act-Assert structure
-- No conditional logic in tests; `test.each` for parameterized
+- `test.each` for parameterized tests
 
 ## Style
 

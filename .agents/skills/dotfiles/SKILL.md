@@ -1,11 +1,10 @@
 ---
 name: dotfiles
 description: >
-  Read, edit, move, stage, commit, or restore files in the home-directory config repository --
-  a bare git repo whose work tree is $HOME. Use when touching tracked config under $HOME: shell,
-  editor, browser, git, agent instructions and skills under ~/.agents. Triggers on "dotfiles",
-  "commit my config", "restore .bashrc", "track this file", and on git reporting
-  "not a git repository" under $HOME.
+  Reads, edits, moves, stages, commits, or restores files in the home-directory config
+  repository -- a bare git repo whose work tree is $HOME. Use when touching tracked config under
+  $HOME: shell, editor, browser, git, agent instructions and skills under ~/.agents, or when git
+  reports "not a git repository" under $HOME.
 ---
 
 # Dotfiles
@@ -39,12 +38,10 @@ The repository is reused under any employer and any agent harness, so tracked fi
 Name the mechanism instead: "the review tool", "the build command", "ask the user".
 Work-specific content belongs in a separate repository; harness-specific config stays untracked.
 
-Never commit:
-
-- agent scratch directories: plans, specs, drafts
-- files that name an employer or harness -- keep them local
+Leave agent scratch directories -- plans, specs, drafts -- untracked: they hold per-task working
+state, not configuration.
 
 ## Commits
 
 Conventional Commits, scope is the config directory: `ai`, `nvim`, `tridactyl`.
-Message content follows the `commit-message` skill.
+Message content follows the `commit-message` skill; the Content rules above take precedence, so ticket and review trailers stay out and `Where is the ticket` is inapplicable.

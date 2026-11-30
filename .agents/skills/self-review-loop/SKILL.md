@@ -1,10 +1,9 @@
 ---
 name: self-review-loop
 description: >
-  Loop a delegated reviewer over your own change until no actionable finding remains --
+  Loops a delegated reviewer over the agent's own change until no actionable finding remains --
   fix, re-observe, repeat, with a build or test gate beside the judgement. Use when
-  asked to self-review, "review my work until clean", "loop the reviewer", "iterate on
-  review findings", "did I stay in scope", or as a gate before raising the review.
+  asked to self-review, or as a gate before raising the review.
   Distinct from code-review, which is one pass that reports and does not fix, and from
   a loop that resolves findings from an automated code analyzer, which judges against
   machine rules rather than a local rule set.
@@ -38,8 +37,7 @@ Verify before starting; stop with guidance if any fail.
   surface them on every exit path. A file mixing the change with unrelated edits is committed
   whole rather than split hunk by hunk -- a partially staged file can be syntactically broken
   and would have the loop judge a state that never existed on disk.
-- Implementation complete and its own tests green. This loop judges a finished change; running it
-  mid-implementation reviews scaffolding.
+- Implementation complete and its own tests green. This loop judges a finished change.
 - Contract resolved -- see below.
 - Mechanical gate command known. Discover from the project's build context and ask when it cannot
   be discovered.
@@ -66,8 +64,8 @@ governs asks the user; reviewing against the wrong contract invalidates every sc
 Maintain the ledger across cycles (see State). Each cycle:
 
 1. Observe. Delegate the `code-review` pass over the review surface, with
-   `diff-matches-declared-contract` always among the selected rules and the resolved contract handed
-   to it alongside the diff. In parallel, run the mechanical gate.
+   `diff-matches-declared-contract` always among the selected rules, the resolved contract's
+   location passed in the delegation's review-description slot. In parallel, run the mechanical gate.
 2. Triage. Actionable = findings returned minus fingerprints already dismissed in the ledger. Gate
    failures are actionable unconditionally and are never dismissable.
 3. Reconcile the contract, where the diff outgrew it -- see below.
@@ -79,13 +77,14 @@ Maintain the ledger across cycles (see State). Each cycle:
 
 ## State
 
-Ledger in an untracked file -- `.git/SELF_REVIEW_LOOP.json`, under `.git/` because that directory is
-untracked by construction, so the ledger cannot land in the diff. The no-progress guard compares
-fingerprint sets across cycles, so it cannot live in context.
+Ledger in an untracked file -- `SELF_REVIEW_LOOP.json` in the directory `git rev-parse --git-dir`
+prints. That directory is untracked by construction, so the ledger cannot land in the diff. In a
+linked worktree `.git` is a file, not that directory. The no-progress guard compares fingerprint
+sets across cycles, so it cannot live in context.
 
-Fingerprint a finding as `<rule file>:<file>:<line>`, which is exactly what `code-review`'s output
-shape already anchors. Fixes shift line numbers, so treat a fingerprint whose rule and file match
-but whose line moved as the same finding.
+Fingerprint a finding as `{rule file}:{file}:{line}` plus the quoted Evidence line `code-review`
+returns. Fixes shift line numbers, so match on rule, file, and evidence: a moved line with the same
+evidence is the same finding, and two findings of one rule in one file stay distinct.
 
 ## Fixer Selection
 
@@ -115,29 +114,29 @@ an unreviewed scope expansion. Record every amendment in the ledger and list it 
 Primary: zero actionable findings, green mechanical gate, contract reconciled, confirmed by one full
 pass over the selected rule set rather than a narrowed one.
 
-Guards per `agentic-loop-design`. Max cycles defaults to 4: a cycle here spawns one sub-agent per
-selected rule, so cost scales with the rule set, and judgement converges faster than machine
-findings. A set still contested at cycle 4 wants a human, not a fifth cycle.
+Guards per `agentic-loop-design`: no-progress and wall-clock.
 
 ## Report
 
 ```
 ## Self-Review
 
-Cycles: <n> (<termination reason: clean | no-progress | max-cycles>)
-Gate: <pass | fail -- what failed>
+Cycles: {n} ({termination reason: clean | no-progress | wall-clock})
+Gate: {pass | fail -- what failed}
 
 ### Fixed
-- <fingerprint> -- <the edit made>
+- {fingerprint} -- {the edit made}
 
 ### Dismissed
-- <fingerprint> -- <reason, quoting the clause that exempts it>
+- {fingerprint} -- {reason, quoting the clause that exempts it}
 
 ### Contract amendments
-- <section> -- <what changed and why>
+- {section} -- {what changed and why}
 
+### Parked [if: unrelated edits were parked]
+- {stash ref or path} -- {what it holds and how to restore it}
 ### Unresolved [if: guard exit]
-- <fingerprint> -- <why it did not converge>
+- {fingerprint} -- {why it did not converge}
 ```
 
 ## Traps

@@ -51,11 +51,12 @@ try_selector() {
 
 html_to_markdown() {
     # Cleanup pipeline (mechanical only, no content removal):
-    # 1. sed: strip pandoc attribute noise + trim trailing whitespace
+    # 1. sed: strip pandoc attribute blocks ({#id .class key="v"}) + trim trailing whitespace;
+    #    braces in code such as {count} or {"a": 1} do not start with # . or key=, so they stay
     # 2. cat -s: squeeze consecutive blank lines
     if [ "$HAS_PANDOC" = "1" ]; then
         pandoc -f html -t markdown --reference-links 2>/dev/null \
-            | sed -e 's/ {[^}]*}//g' -e 's/[[:space:]]*$//' \
+            | sed -e 's/ {[#.][^}]*}//g' -e 's/ {[A-Za-z_-]*="[^}]*}//g' -e 's/[[:space:]]*$//' \
             | cat -s
     else
         sed -e 's/<[^>]*>//g' -e 's/[[:space:]]*$//' \
@@ -67,10 +68,10 @@ html_to_markdown() {
 detect_content_type() {
     is_html=0
     meta_file="$(echo "$1" | sed 's/-raw$/-meta.txt/')"
-    if [ -f "$meta_file" ]; then
-        grep -qi 'content-type:.*text/html\|content-type:.*application/xhtml' "$meta_file" && is_html=1
+    if [ -f "$meta_file" ] && [ "$meta_file" != "$1" ]; then
+        grep -qi 'content-type:.*text/html\|content-type:.*application/xhtml' "$meta_file" && is_html=1 || true
     else
-        grep -qiE '<html|<!doctype|<head' "$1" && is_html=1
+        grep -qiE '<html|<!doctype|<head' "$1" && is_html=1 || true
     fi
 }
 

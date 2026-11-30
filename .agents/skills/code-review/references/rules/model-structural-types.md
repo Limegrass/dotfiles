@@ -40,7 +40,7 @@ rename, a reformat, a moved-but-unchanged declaration.
 A structure or class introduced or reshaped by this change where only one of several fields is
 populated at a time, or a boolean or string discriminator paired with fields that are only conditionally
 present. Evidence: doc text such as `Exactly one variant is populated`,
-`Non-empty only when <flag> is true`, `Only when ...`, or a flag whose value decides which sibling
+`Non-empty only when {flag} is true`, `Only when ...`, or a flag whose value decides which sibling
 fields are set -- `partial: Boolean` beside a `failedItems` list documented "non-empty only when
 partial".
 

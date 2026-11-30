@@ -27,7 +27,6 @@ Where the changed file shows no mechanism, name the gap rather than inventing an
 
 A new handler on a business-meaningful control -- submitting a form, completing a checkout or wizard step, creating or saving a resource, confirming or cancelling an action, advancing a multi-step flow -- with no clickstream or funnel event for the action or step anywhere on its call chain.
 
-Trace the call chain visible in the diff first: where the handler delegates to a shared analytics or clickstream hook or utility that already emits this functional event, there is no finding. Emit the funnel event once, at the layer owning the action.
 
 ### Critical async operation with no outcome and latency metric
 

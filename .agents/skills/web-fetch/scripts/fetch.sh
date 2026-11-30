@@ -58,6 +58,7 @@ main() {
         --max-time "$WEBFETCH_TIMEOUT" \
         --max-redirs "$WEBFETCH_MAX_REDIRS" \
         --max-filesize "$WEBFETCH_MAX_SIZE" \
+        --proto '=http,https' --proto-redir '=http,https' \
         -A "$WEBFETCH_USER_AGENT" \
         -D "$headers_file" \
         -o "$raw_file" \

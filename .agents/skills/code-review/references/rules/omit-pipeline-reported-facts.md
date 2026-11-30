@@ -40,9 +40,9 @@ Any assertion of what the run decides: "build passes", "all unit tests green", "
 "lint clean", "formatter satisfied", "type checker happy". Describing what the change does to a
 checker is content; asserting the checker's answer is not.
 
-### Template-mandated field answered with machine-reported fact
+### Template-mandated field answered with pipeline-reported fact
 
-A repository review template checklist item whose subject is a machine-reported fact, answered
+A repository review template checklist item whose subject is a pipeline-reported fact, answered
 by copying the value rather than naming the reporter. Example: a coverage item answered with
 "new code 100%, updated code >=90%" while the run shows the same numbers. Remedy: name the reporter
 -- "covered by the build", "the coverage reporter shows it" -- and drop the value.

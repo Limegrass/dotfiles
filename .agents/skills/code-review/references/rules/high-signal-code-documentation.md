@@ -7,15 +7,6 @@ Comments, docstrings, and inline documentation earn their place by documenting t
 Excess documentation buries the code it describes and makes the change harder to read. Attention
 spent on restated knowledge, narrative, or point-in-time names is attention not spent on the logic.
 
-## Limits
-
-- Documentation volume and quality only. Never flag the code itself under this rule.
-- Documentation occupying its own line or lines only. A trailing comment sharing a line with the code
-  it annotates (`i += 1  # increment i`) adds no vertical space and buries nothing, whatever it says.
-- Documentation the author does not control -- comments and docstrings in generated code (generated
-  clients or models) or vendored dependencies -- even on added lines, because no action is available
-  there.
-
 ## Flag
 
 ### Generally-accepted or industry-standard knowledge
@@ -34,7 +25,7 @@ it sits above with no added meaning.
 Remedy: delete, or replace with the WHY where a non-obvious reason exists.
 
 A docstring or header comment stating a class or function's overall purpose, and any parameter or
-return description, are not restating -- see Keep.
+return description, are not restating -- see `Do NOT flag`.
 
 ### Volume that buries the code
 
@@ -46,8 +37,7 @@ ticket.
 
 ### References to specific people
 
-Examples: `CONFIRM-WITH-<NAME>`, "per <NAME>'s review", "ask the on-call", a named engineer.
-
+Examples: `CONFIRM-WITH-{NAME}`, "per {NAME}'s review", "ask the on-call", a named engineer.
 Names are point-in-time; ownership and open questions belong in the code review, ticket, or design
 doc, not in source that outlives the conversation.
 
@@ -63,11 +53,18 @@ who changed it when.
 
 Remedy: rewrite as a present-tense statement of current behavior; delete the history.
 
-Past-tense narrative only. Forward-looking references are permitted -- see Keep.
+Past-tense narrative only. Forward-looking references are permitted -- see `Do NOT flag`.
 
-## Keep
+## Do NOT flag
 
 Documentation stays, and is never a finding, in these cases:
+
+- Documentation volume and quality only. Never flag the code itself under this rule.
+- Documentation occupying its own line or lines only. A trailing comment sharing a line with the code
+  it annotates (`i += 1  # increment i`) adds no vertical space and buries nothing, whatever it says.
+- Documentation the author does not control -- comments and docstrings in generated code (generated
+  clients or models) or vendored dependencies -- even on added lines, because no action is available
+  there.
 
 - Unexpected or non-obvious behavior: surprising constraints, gotchas, why a workaround exists.
 - Business or domain reasoning: the WHY behind a choice not evident from the code.

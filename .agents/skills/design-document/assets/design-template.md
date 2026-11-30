@@ -1,69 +1,86 @@
-# Title
+# {Title}
 
-Summarize the problem product and problem that we are trying to solve in a single paragraph.
+{One paragraph: the problem, who has it, and why it needs solving.}
 
-# Open Questions
+## Open Questions
 
-- List questions requiring user feedback. Each entry should be deleted as they are resolved and encoded into the design, not tracked.
+- {question}
 
 ## Objectives
 
-- List the key decisions that are the outcomes of this review
+- {key decision this review settles}
 
 ### Functional Requirements
 
-- List functional requirements
+- {functional requirement}
 
 ### Non-functional Requirements
 
-- List non-functional requirements
-- List soft requirements
-- List preferences and priorities
+- {non-functional requirement}
 
-### Out-of-scope
+### Out of Scope
 
-- List the elements that are considered out-of-scope/deferred for this review
+- {element excluded or deferred}
 
 ## Background
 
-Describe existing designs and flows.
-Include system diagrams and sequence diagrams as appropriate.
+{existing designs and flows, grounded in current behavior; system and sequence diagrams as needed}
 
 ---
 
 ## Recommended Design
 
-Brief description of the completed system design.
-Include a complete diagram of the full system architecture.
+{brief description of the complete design; full system architecture diagram}
 
-## [D1] Title of Decision Axis 1
+## [D1] {Decision axis title}
 
-## Constraints
+### Constraints
 
-- List only constraints which affect the decisions of the design
+- {constraint}
 
-Describe the decision that needs to be made, the recommended approach, and the reasoning.
+{the decision to make, the recommended approach, and the reasoning}
 
-### [D1-O1] Title of Decision 1 Option 1
+### Evaluation Criteria
 
-Describe the recommended approach comes first.
-Provide diagrams of how this affects the architecture with distinct labels between new additions and existing infrastructure.
+| Criterion   | Weight   | Justification               |
+| :---------- | :------- | :-------------------------- |
 
-> Consider the key aspects of a design mentioned in the main skill body.
-> Bring up only those applicable to this decision.
+### [D1-O1] Approach: {title} (recommended)
 
-#### Pros
+{mechanism; diagram labeling new additions apart from existing infrastructure}
 
-- List benefits of this approach
+- Trade-offs: {gain vs lose, quantified or marked unknown}
+- Evidence: {benchmark, prototype, prior art, or similar system, as a reference link}
+- Simplicity: {moving parts, failure surface, cognitive load, ease of change}
+- Lifecycle: {build; operate; recover; maintain; retire -- one-way or two-way door}
+- Cost posture: {build + run + at-scale, order of magnitude}
+- Performance posture: {throughput and latency at target load; scaling ceiling}
+- Security & privacy posture: {attack surface, data exposure, residency and compliance fit}
 
-#### Cons
+### [D1-O2] Approach: {title}
 
-- List failures of this approach
+{same fields as [D1-O1]}
+
+## Observability
+
+{health definition; system and business metrics; logging, tracing, dashboards, alarms}
+
+## Performance & Scalability
+
+{load model, latency budget, scaling limits, bottlenecks}
+
+## Failure & Recovery
+
+{detection, blast radius, recovery paths, resilience validation}
+
+## [if: opted in] Cost / Operational Readiness / Security & Privacy
+
+{core-doc sections, or a link to the companion doc}
 
 ---
 
 ## Appendix
 
-### [A1] Title of Supporting Document/Material/Diagram
+### [A1] {Supporting material title}
 
-Reference links, requirements documents, jargon or acronym definitions, architecture diagrams, etc
+{reference links, requirements documents, term definitions, diagrams}

@@ -2,8 +2,8 @@
 
 ## Types
 
-- `mypy --strict` or `pyright` basic+; `# type: ignore[error-code]  # reason` when suppressing
-- `from __future__ import annotations` for forward ref simplicity
+- Project's type checker in strict mode (`mypy --strict` or pyright `strict`); none configured -> `mypy --strict`. `# type: ignore[error-code]  # reason` when suppressing
+- Python < 3.14: `from __future__ import annotations` for forward references; 3.14+: omit it (PEP 649 lazy annotations)
 - `NewType` for domain primitives: `UserId = NewType('UserId', int)`
 - `TypedDict` for structured dicts; no `dict[str, Any]`
 - Discriminated unions via `Literal` field: `type: Literal["success"]`
@@ -45,7 +45,7 @@
 
 ## Patterns
 
-- `@dataclass` for data containers; `NamedTuple` for immutable records
+- `@dataclass(frozen=True)` for data containers; `NamedTuple` when tuple unpacking or indexing is needed
 - `match` statements (3.10+) for type narrowing and destructuring
 - Context managers (`with`) for resource lifecycle
 - `functools.cache`/`lru_cache` for pure function memoization

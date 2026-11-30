@@ -1,9 +1,13 @@
 ---
 name: spec-driven-development
 description: >
-  Produces spec documents before implementation. Invoke when asked to: write a
-  spec, spec out a change, plan a feature, define requirements, design an
-  approach, or before implementing any feature/fix/refactor.
+  Writes a spec before implementation -- current state with code references
+  and evidence, desired state as a before/after delta, testable acceptance
+  criteria, edge cases, and affected components. Use when asked to write a
+  spec, spec out a change, plan a feature or fix, define requirements or
+  acceptance criteria, or before implementing a feature, fix, or refactor.
+  Distinct from design-document, which compares several viable approaches for
+  an open problem; a spec commits to one approach and makes it testable.
 ---
 
 # Spec-Driven Development
@@ -23,27 +27,25 @@ description: >
 5. Write spec to file. TODOs acceptable -- draft > blocking.
 6. Resolve unknowns: search, query, infer. Research first; only mark
    `[TODO: user to provide]` after exhausting available tools.
-7. Present for review.
+7. Present for review. Tests and code wait for approval.
 
 ## Rules
 
 - Spec is declarative artifact. No iterative language.
-  "Per feedback, changed X" -> just state X. History lives in git.
-- Feedback: edit in-place. Add `[Revised: date]` only if substantial change.
-- Rejected approach in feedback: archive as `spec-{name}-v1-rejected.md`, start fresh.
+  "Per feedback, changed X" -> state X. History lives in git.
+- Feedback: edit in place; git records what changed.
+- Rejected approach in feedback: archive as `spec-{slug}-v{n}-rejected.md`, start fresh.
 - Unresolved disagreement: document both positions, mark `[DECISION NEEDED]`.
 - Never delete specs. Superseded specs retain historical context.
-- Post-approval in unrestricted mode: delegate `plan-for-correctness`,
-  `plan-for-maintainability`, `plan-for-performance` against spec.
-  Findings feed back as advisory; spec remains source of truth.
+- plan-for-* findings against an approved spec are advisory; the spec remains source of truth.
 
 ## Output
 
-File: `spec-{ticket-id}.md` or `spec-{feature-slug}.md`
+File: `spec-{ticket-id}.md` when a ticket exists, else `spec-{feature-slug}.md`
 
 Template: [`spec-template.md`][spec-template]. Adapt sections.
 
-Post-spec: `unit-test-development` against Acceptance Criteria (TDD -- tests before code).
+After approval: `unit-test-development` against Acceptance Criteria (TDD -- tests before code).
 
 ## Calibration
 
@@ -78,15 +80,15 @@ Why bad: no code refs, no measurements, no specific behavior change, no evidence
 >
 > ## Current State
 >
-> Code: [`OrderService.java L44-52`][ref-order-handler] -- iterates `items`
+> Code: [`OrderService.java L44-L52`][ref-order-handler] -- iterates `items`
 > without empty check. L47 calls `items.get(0)` unconditionally.
 >
 > ## Delta
 >
-> | Aspect      | Before             | After                | Why                |
-> | :---------- | :----------------- | :------------------- | :----------------- |
-> | Empty items | 500 NPE            | 400 structured error | Client-correctable |
-> | Retry storm | Clients retry 500s | 400 stops retries    | Reduces load 3x    |
+> | Aspect      | Before             | After                | Why                       |
+> | :---------- | :----------------- | :------------------- | :------------------------ |
+> | Empty items | 500 NPE            | 400 structured error | Client-correctable        |
+> | Retry storm | Clients retry 500s | 400 stops retries    | Stops retry amplification |
 >
 > ## Alternatives
 >
@@ -107,8 +109,7 @@ Why bad: no code refs, no measurements, no specific behavior change, no evidence
 - Skipping Alternatives. "Only one way" almost never true. Push past first solution.
 - Vague Acceptance Criteria. "Should work correctly" not testable. State specific observable behavior.
 - Evidence from imagination. Can't query system? Say so. Don't invent JSON responses.
-- Copying template prose. Replace ALL placeholder text. `<description>` in output = failure.
-- Iterative language in spec. Declarative artifact, not conversation transcript.
+- Copying template prose. Replace ALL placeholder text. `{description}` in output = failure.
 - Missing code refs. Every claim about current behavior needs permalink evidence.
 
 [spec-template]: assets/spec-template.md

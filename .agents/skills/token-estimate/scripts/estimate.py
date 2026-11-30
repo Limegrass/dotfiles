@@ -51,7 +51,7 @@ def resolve_counters(names: list[str]) -> dict[str, TokenCounter]:
             )
     if not counters:
         sys.exit(
-            f"error: no tokenizers available. install one of: {', '.join(TOKENIZERS.keys())}"
+            f"error: no tokenizers available. install a package: anthropic-tokenizer (for -t anthropic) or tiktoken (for -t tiktoken)"
         )
     return counters
 
@@ -121,7 +121,9 @@ def count_files(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Estimate token count for files/directories/stdin"
+        description="Estimate token count for files/directories/stdin",
+        epilog="examples:\n  estimate.py SKILL.md references/\n  echo hello | estimate.py -t anthropic,tiktoken -",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "targets", nargs="*", default=["-"], help="files, directories, or - for stdin"
@@ -134,12 +136,10 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    if args.targets == ["-"] and sys.stdin.isatty():
+        parser.error("no input: pass file or directory targets, or pipe text and pass -")
+
     names = [n.strip() for n in args.tokenizer.split(",")]
-    for name in names:
-        if name not in TOKENIZERS:
-            sys.exit(
-                f"error: unknown tokenizer '{name}'. choices: {list(TOKENIZERS.keys())}"
-            )
     counters = resolve_counters(names)
     files = collect_files(args.targets)
     results = count_files(files, counters)

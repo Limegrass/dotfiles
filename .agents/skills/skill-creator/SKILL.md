@@ -79,36 +79,35 @@ Not rigid template -- starting point.
 
 ```markdown
 ---
-name: [skill-name]
+name: skill-name
 description: >
-  [What it does and its main use case, in the first sentence.]
-  [When to use: intent categories. Distinct from adjacent skills.]
+  {What it does and its main use case, in the first sentence.}
+  {When to use: intent categories. Distinct from adjacent skills.}
 ---
 
-# <Title>
+# {Title}
 
-<One-line purpose.>
+{One-line purpose.}
 
 ## Rules [if: hard constraints]
 
-<Constraints, guardrails. Reasons only where judgment applies.>
+{Constraints and guardrails.}
 
 ## Traps [if: domain has non-obvious pitfalls]
 
-<Environment-specific facts that defy reasonable assumptions.
-Not generic advice. Concrete corrections to mistakes agent will make.>
+{Environment-specific facts that defy reasonable assumptions.}
 
 ## Process
 
-<Steps agent follows. Numbered if sequential, bulleted if heuristic.>
+{Steps the agent follows. Numbered if sequential, bulleted if heuristic.}
 
 ## Output
 
-<Structure produced. Placeholders. Conditional sections marked [if: ...]>
+{Structure produced.}
 
 ## Variants [if: multiple output formats]
 
-<Format-specific structure.>
+{Format-specific structure.}
 ```
 
 Structure matches nature:
@@ -179,8 +178,9 @@ description: >
    only what differs here. Give a reason only where a rule needs judgment -- it tells the agent
    where the rule stops. Exact rules and obvious benefits need none.
 2. Examples over explanations. Behavioral guidance gets 2-3 varied examples labeled
-   illustrative -- a single example gets copied in length, tone, and structure. Templates use
-   placeholders and mark optional sections `[if: ...]`.
+   illustrative -- a single example gets copied in length, tone, and structure. Templates mark
+   fill-ins `{like this}` and optional sections `[if: ...]`. Angle-bracket placeholders render as
+   HTML tags and vanish; YAML frontmatter takes plain words.
 3. Be strict only where it matters. One right order or format -> exact steps and a template;
    many good answers -> principles and constraints.
 4. Defaults, not menus. Pick one approach and mention alternatives briefly.
@@ -211,7 +211,8 @@ Use patterns that fit skill's nature:
 - [ ] Concerns another skill owns: pointer by name, not restated
 - [ ] Reference files split by retrieval purpose (not arbitrary size)
 - [ ] File references one level deep, relative paths, with conditional triggers
-- [ ] Templates use placeholders; behavioral examples varied and labeled illustrative
+- [ ] Templates use `{placeholder}` fill-ins, plain words in frontmatter; behavioral examples
+      varied and labeled illustrative
 - [ ] Defaults chosen, alternatives mentioned briefly (not equal menus)
 - [ ] Teaches the problem class; nothing overfit to one prompt or test case
 - [ ] Plain words: conditions and actions, not slogans; one term per concept

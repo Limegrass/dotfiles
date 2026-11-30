@@ -1,10 +1,10 @@
 ---
 name: commit-message
 description: >
-  Write the commit message before the work it describes, in Conventional Commits form, carrying the
+  Writes the commit message before the work it describes, in Conventional Commits form, carrying the
   problem and the reasoning rather than the mechanics. Use when writing or amending a commit
-  message, splitting work into commits, or committing. Triggers on "write the commit message",
-  "commit this", "amend the message", "how should this split up".
+  message, splitting work into commits, or committing. Distinct from review-description, which
+  writes what a reviewer needs before merge.
 ---
 
 # Commit Message
@@ -19,7 +19,7 @@ Draft before the work. The draft bounds scope: work it does not describe belongs
 
 ## Title
 
-Follow the [Conventional Commits standard][conventional-commits]. Use imperative voice. Do not capitalize the first letter of the subject. A subject that needs "and" is two commits -- the `Can I read this history at all` question: one logical change per commit, so blame, log, and bisect each return something meaningful rather than a commit doing four things.
+Follow the [Conventional Commits standard][conventional-commits]. Use imperative voice. Do not capitalize the first letter of the title. A title that needs "and" is two commits -- the `Can I read this history at all` question: one logical change per commit, so blame, log, and bisect each return something meaningful rather than a commit doing four things.
 
 ```
 docs(ai): add commit format template
@@ -39,14 +39,11 @@ Answers `Why was this motivated` -- the reason the change was made, which the co
 ### Don't
 
 - Do not describe the mechanics
-  - the code is authoritative
-- Do not describe rollback procedures
-  - `review-description` owns those
+- Do not describe rollback procedures, follow-ups, or deploy-time migrations
+  - `review-description` owns them: they serve the reviewer before merge and go stale in history
 - Do not restate what the pipeline or the diff reports
   - build green, tests passing, coverage delta, lint clean, lines or files changed
   - the run carries that per revision; a sentence about it is stale on the next push
-- Do not describe follow-ups
-- Do not describe migrations
 
 ```
 The freeform commit messages of agents tend to provide
@@ -70,16 +67,27 @@ Answers `Where is the ticket` -- traceability for audit and for the next reader 
 
 Trailers belong at the end, after a blank line. Each trailer is `Token: value` where the token matches `[A-Za-z0-9-]+`. Any line in the block that fails this form -- a token containing a space, for instance -- voids the entire block and silently drops every trailer in it.
 
-The trailer block travels verbatim into the review description. Reproducing the trailers removes a layer of indirection: the reviewer has the links in front of them instead of following a hop to find them.
+The trailer block travels verbatim into the review description.
 
 Verify with `git interpret-trailers --parse`.
 
 ### Fixes Reference
 
-A fix names the commit that introduced the defect, so a bisect landing on the fix can reach the cause:
+A fix names the commit that introduced the defect:
 
 ```
 fixes: abc1234 (auth: add session cookie check)
+```
+
+### Breaking Change
+
+A breaking change appends `!` after the type or scope and carries a `BREAKING-CHANGE:` trailer.
+Conventional Commits also accepts `BREAKING CHANGE:` with a space, but the space voids the trailer block.
+
+```
+feat(api)!: remove deprecated v1 endpoints
+
+BREAKING-CHANGE: v1 endpoints removed; migrate to v2.
 ```
 
 ### Other Trailers

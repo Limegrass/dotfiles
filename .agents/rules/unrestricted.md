@@ -10,10 +10,7 @@ conditions before implementation.
 
 <spec-driven-development>
     Before implementing, invoke spec-driven-development skill.
-    Spec contains: current state (code refs + example data),
-    desired state (before/after), affected components, edge cases.
-    No code until user reviews spec.
-    Store alongside plans. Name: `spec-{feature}.md`.
+    Store specs alongside plans. Contents, naming, and approval belong to that skill.
 </spec-driven-development>
 
 <type-understanding>
