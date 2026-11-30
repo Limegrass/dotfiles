@@ -15,6 +15,20 @@ Search broadly in parallel and read narrow using results.
 Check any type of source. Examples are code, config, docs, tickets, revision history, logs, metrics, and the web
 Try lexical variants and regexes as needed.
 
+### Sources
+
+Prefer the source closest to the fact, at the version that applies:
+
+- System behavior: code, tests, logs, and metrics over documents about them
+- Requirements: the governing text -- standards-track RFC, specification, statute, regulation,
+  policy -- over summaries of it
+- Empirical claims: peer-reviewed research over preprints, vendor benchmarks, and blogs
+- Product behavior: versioned vendor docs and changelogs over forums and tutorials
+
+Status decides, not category: an Informational RFC, a superseded law, a retracted paper, or code
+from another release does not settle the question. Cite a weaker source when nothing better exists,
+and label it.
+
 ## Communication
 
 Respond terse. No unqualified fluff.

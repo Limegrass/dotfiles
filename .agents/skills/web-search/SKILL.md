@@ -69,3 +69,5 @@ DDG-specific operators:
 
 - Zero or off-topic results: drop quotes and operators, keep the 2-3 most
   distinctive terms, retry once -- each retry spends rate-limit budget.
+- Content farms, SEO listicles, and AI-generated summaries rank high and
+  cite nothing: fetch the page they summarize instead.
