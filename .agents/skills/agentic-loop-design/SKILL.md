@@ -31,10 +31,16 @@ Delegation enforces the boundary. The judge delegate receives the artifact, not 
 reasoning that produced it. The code-review skill demonstrates per-rule delegate
 passes where findings aggregate without re-judgment.
 
-A judge asked to find defects, not only to check named rules, runs on a model at least as capable
-as the actor's, named exactly: a less capable model misses defects that an equally capable judge
-finds, and a family name can resolve to an older release. Brief it to find where the work fails,
-not only to apply a checklist, and give it the commands it needs to test a claim it doubts.
+A judge that must find defects -- any judge but a pass that only checks named rules -- is briefed
+to find where the work fails, not only to apply a checklist; runs on a model at least as capable
+as the actor's, named exactly; and gets the commands it needs to test a claim it doubts. A less
+capable model misses defects that an equally capable judge finds, and a family name can resolve
+to an older release. Actor's model unknown -> read it from the harness configuration, else ask
+the user. A judge report that lists a source it could not reach or a check it did not run is
+partial: present it as partial, never as clean. Outside a loop, a fix that changes the work's
+conclusion gets one more judge pass on the changed text, and no more, and each dismissed finding
+goes to the user with its reason when the work is presented. No delegation available -> run the
+judge in place and label its report self-judged.
 
 ## Observable Termination
 

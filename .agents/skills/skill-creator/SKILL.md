@@ -229,14 +229,14 @@ and the ledger; this section states only what is specific to skills.
 1. Gate: run the validator (Quality Check). Failures are never dismissable. Validator unavailable
    (offline, no uv) -> report the gate blocked and check name and description by hand; never
    report it passed.
-2. Judge: delegate a reviewer, set up per `agentic-loop-design` Role Separation, the skill
-   directory, Quality Check, and Principles -- plus [audit patterns][skill-audit] when revising an
-   existing skill -- and ask where an agent following the skill literally would fail. It may run
-   checks but edits nothing. Findings cite file:line and the item violated. No delegation
-   available -> run the checks in place and report them self-judged.
+2. Judge: delegate a reviewer, run per `agentic-loop-design` Role Separation, with the skill
+   directory and the change's diff in other skills and rule files, Quality Check, and Principles
+   -- plus [audit patterns][skill-audit] when revising an existing skill -- and ask where an agent
+   following the skill or the other changed text literally would fail. It may run checks but edits
+   nothing. Findings cite file:line and the item violated.
 3. Fix or dismiss each finding.
-4. Judge clean -> re-run the Baseline prompts once with the skill. A prompt that still fails is a
-   finding.
+4. No finding left actionable -> re-run the Baseline prompts once with the skill, even when the
+   judge report is partial. A prompt that still fails is a finding.
 5. Done when the gate passes and zero findings remain actionable.
 
 ## Iterate

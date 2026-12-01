@@ -30,6 +30,11 @@ description: >
 7. Resolve gaps: search code, trace references, infer from context.
    Present uncertain findings for confirmation. Leave blank only after exhausting research.
 8. Write.
+9. Delegate `adversarial-review` on the draft, run per `agentic-loop-design` Role Separation,
+   with the draft's sources and the repositories and data it describes, targeting each domain
+   rule, its "what breaks if violated", and invariants the draft misses. Fix or dismiss each
+   finding with a reason; research each Question, and present one still open for confirmation as
+   in step 7.
 
 ## Rules
 

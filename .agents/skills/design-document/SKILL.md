@@ -72,6 +72,7 @@ in the linked reference -- load it when working that step.
 13. Open questions. Anything researchable is researched first and never listed here. Surface only
     questions that need a design decision from the user to clarify direction (preference, priorities,
     org context the agent can't resolve). False certainty compounds into implementation surprises.
+14. Review the draft (Output, Review).
 
 ## Rules
 
@@ -109,7 +110,10 @@ Calibration -- shallow vs lifecycle-deep examples (the bar): [`calibration.md`][
 
 Review: before finalizing, delegate a review of the draft -- assign one reviewer to verify every
 reference link is present and resolves (inline citations and appendix); others run the Quality
-checklist. Address findings.
+checklist; one runs `adversarial-review` per `agentic-loop-design` Role Separation, with the
+doc's sources and the repositories and data it describes, targeting the recommendation. Fix or
+dismiss each finding with a reason; research each Question, and one still open marks its claim
+unknown, or goes under Open questions when only the user can decide it (step 13).
 
 Post-design: invoke `decision-record` for the decision, `spec-driven-development` for
 implementation planning.

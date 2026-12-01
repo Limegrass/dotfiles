@@ -48,7 +48,11 @@ the user still wants one.
 Fill `assets/template.md`. One page; link supporting material instead of copying it.
 
 - Every factual claim links its source: permalink, commit, review, or design doc section.
-  Rationale no source states is marked `[inferred]`; rationale only the user stated, `[from user]`.
+  A claim no source states is marked `[inferred]`; one only the user stated, `[from user]`.
+  Before marking claims `[inferred]`, delegate one `adversarial-review` on all of them, run per
+  `agentic-loop-design` Role Separation, with the sources this record draws on (Sources) and the
+  repositories and data the decision covers: an inference a finding contradicts stays out of the
+  record, unless the finding is dismissed with a reason.
 - State the decision, not the deliberation.
 
 ## Place

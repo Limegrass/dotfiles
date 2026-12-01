@@ -58,7 +58,8 @@ in-session and say why.
    file. Start every worker fresh: a harness can resume the last conversation of a directory path,
    even one deleted and recreated, so a path no session has used starts fresh; elsewhere find
    the start-fresh flag, whatever its name, and check that it keeps memory between turns. Leave
-   the model at its default unless the user names one; shorthands differ between harnesses.
+   the model at its default unless the user names one or the worker is a judge, whose model
+   `agentic-loop-design` Role Separation sets; shorthands differ between harnesses.
 5. Grant. Find out from the harness's help and configuration where a session may write
    (working-directory limits, sandbox write lists) and how tool calls get approved (unattended
    mode, auto-approve flags, permission rules), then make the worker's report path, edit paths,

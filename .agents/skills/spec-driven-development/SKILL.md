@@ -27,7 +27,11 @@ description: >
 5. Write spec to file. TODOs acceptable -- draft > blocking.
 6. Resolve unknowns: search, query, infer. Research first; only mark
    `[TODO: user to provide]` after exhausting available tools.
-7. Present for review. Tests and code wait for approval.
+7. Delegate `adversarial-review`, run per `agentic-loop-design` Role Separation, with the
+   spec's sources and the repositories and data it describes, targeting the premise and acceptance
+   criteria that would pass while the problem remains. Fix or dismiss each finding with a reason;
+   resolve each Question as in step 6.
+8. Present for review. Tests and code wait for approval.
 
 ## Rules
 
