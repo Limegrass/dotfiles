@@ -31,6 +31,12 @@ Each invokes a skill: plan-for-maintainability, plan-for-correctness, plan-for-p
 Proposed changes only, no modifications.
 Use Claude Opus as model if available.
 
+### Session delegation
+
+Work that should outlive the current turn, needs a context window of its own, or runs as several
+workers in parallel -> invoke session-delegation skill.
+Choosing a separate session or in-session delegation belongs to that skill.
+
 ### Work log
 
 At each checkpoint -- a task or research question finished, a commit or review raised,
